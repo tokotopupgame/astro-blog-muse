@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   // Domain blog. Ganti di sini (dan di src/consts.ts) kalau domain berubah,
   // karena URL ini dipakai untuk canonical, sitemap, RSS, dan Open Graph.
-  site: 'https://blog.prankchatml.my.id',
+  site: 'https://blog-tokotopupgame.pages.dev',
   integrations: [mdx(), sitemap()],
   build: {
     // CSS blog ini kecil (~3,6 KiB terkompresi), jadi di-inline ke HTML

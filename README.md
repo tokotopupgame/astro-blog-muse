@@ -1,24 +1,34 @@
-# MLBB Chat Blog
+# Blog Toko Topup Game
 
-Template blog [Astro](https://astro.build) untuk `blog.prankchatml.my.id`,
-blog pendukung [MLBB Chat Prank Generator](https://prankchatml.my.id).
-Tampilannya meneruskan bahasa visual website utama (hitam, Geist + Geist
-Mono, motif chat in-game `[Semua]`), hasilnya statis, dan secara default
-tidak mengirim JavaScript ke pengunjung.
+Blog [Astro](https://astro.build) untuk `blog-tokotopupgame.pages.dev`, blog
+pendukung [Direktori Website Topup Game](https://tokotopupgame.github.io/database-muse/)
+(135 website topup game yang bisa difilter per game, status, dan metode
+pembayaran). Isinya panduan topup per game, keamanan, perbandingan status
+website, promo, dan pembayaran. Hasilnya statis dan secara default tidak
+mengirim JavaScript ke pengunjung.
 
 ## Fitur
 
 - Artikel Markdown/MDX dengan validasi frontmatter (content collections)
-- URL artikel bersih: `blog.prankchatml.my.id/judul-artikel/`
-- Daftar artikel + paginasi (`/artikel/`, `/artikel/2/`, …)
-- Halaman tag (`/tag/`, `/tag/nama-tag/`)
-- Artikel terkait, navigasi artikel sebelum/sesudah, daftar isi otomatis
+- Taksonomi khusus topup: **game** (10 kategori yang sama dengan direktori)
+  dan **kategori** artikel (panduan, keamanan, perbandingan, promo,
+  pembayaran), di samping tag bebas
+- URL artikel bersih: `blog-tokotopupgame.pages.dev/judul-artikel/`
+- Halaman per game (`/game/`, `/game/mobile-legends/`, …), per kategori
+  (`/kategori/`, `/kategori/panduan/`, …), daftar artikel + paginasi
+  (`/artikel/`), dan halaman tag (`/tag/`)
+- Artikel unggulan (`featured: true`) di beranda, artikel terkait berdasarkan
+  game/kategori/tag, navigasi sebelum/sesudah, daftar isi otomatis
+- FAQ per artikel yang otomatis menjadi FAQ schema (JSON-LD) untuk SEO
+- Penanda tanggal harga/promo terakhir dicek (`lastCheckedDate`) dan
+  disclosure tautan afiliasi (`affiliate: true`) yang tampil otomatis
 - Draft: artikel `draft: true` tidak diterbitkan di production
 - RSS (`/rss.xml`), sitemap (`/sitemap-index.xml`), `robots.txt`
-- SEO: canonical, Open Graph, Twitter Card, JSON-LD `Blog`/`BlogPosting`
+- SEO: canonical, Open Graph, Twitter Card, JSON-LD `Blog`/`BlogPosting`/`FAQPage`
 - Gambar sampul opsional dengan optimasi gambar Astro
-- Halaman 404 dan halaman Tentang
+- Halaman 404 dan halaman Tentang (termasuk penjelasan status website)
 - Header keamanan + cache untuk Cloudflare Pages (`public/_headers`)
+- CSS di-inline dan font di-preload untuk menjaga PageSpeed tetap tinggi
 
 ## Menjalankan secara lokal
 
@@ -36,15 +46,23 @@ npm run check    # cek tipe TypeScript/Astro
 
 Buat file Markdown baru di `src/content/blog/`. **Nama file menjadi slug
 URL**, jadi pakai huruf kecil dan tanda hubung, misalnya
-`cara-mengatasi-lag.md` → `/cara-mengatasi-lag/`.
+`cara-topup-free-fire-diamond.md` → `/cara-topup-free-fire-diamond/`.
 
 ```markdown
 ---
-title: 'Judul Artikel'
+title: 'Cara Topup Diamond Free Fire yang Aman'
 description: 'Ringkasan 1–2 kalimat untuk daftar artikel dan SEO.'
-pubDate: 2026-12-24
-updatedDate: 2026-12-25 # opsional
-tags: ['tutorial', 'mobile-legends']
+pubDate: 2026-12-30
+updatedDate: 2026-12-31 # opsional
+game: 'free-fire' # slug game, atau 'umum' untuk artikel lintas game
+category: 'panduan' # panduan | keamanan | perbandingan | promo | pembayaran
+tags: ['free-fire', 'diamond']
+featured: false # true = tampil di bagian "Mulai dari sini" beranda
+lastCheckedDate: 2026-12-30 # wajib untuk artikel harga/promo
+affiliate: false # true kalau ada tautan afiliasi (disclosure otomatis)
+faq: # opsional, tampil di akhir artikel + jadi FAQ schema
+  - question: 'Data apa yang dibutuhkan?'
+    answer: 'Hanya ID pemain.'
 draft: false # true = belum diterbitkan
 # cover: ./gambar-sampul.png   # opsional, relatif terhadap file artikel
 # coverAlt: 'Keterangan gambar' # opsional
@@ -54,38 +72,57 @@ Isi artikel dalam Markdown. Judul bagian pakai `##` dan `###` supaya
 daftar isi otomatis terbentuk.
 ```
 
+Slug game yang tersedia (sama dengan direktori): `mobile-legends`,
+`free-fire`, `genshin-impact`, `valorant`, `pubg-mobile`,
+`honkai-star-rail`, `roblox`, `steam-wallet`, `honor-of-kings`,
+`call-of-duty-mobile`, dan `umum`.
+
 Catatan:
 
 - Slug yang sudah dipakai halaman bawaan tidak boleh dipakai artikel:
-  `artikel`, `tag`, `tentang`, `rss.xml`, `404`.
+  `artikel`, `tag`, `game`, `kategori`, `tentang`, `rss.xml`, `404`.
 - File yang diawali garis bawah (`_catatan.md`) tidak dimuat sebagai artikel.
-- Contoh draft ada di `src/content/blog/contoh-artikel-draft.md`.
+- Contoh draft artikel promo ada di
+  `src/content/blog/contoh-artikel-promo-draft.md`.
+
+### Aturan isi artikel topup
+
+- **Verified bukan jaminan aman.** Status Verified di direktori berarti data
+  website sudah dicek terhadap situsnya sendiri. Jangan menulis klaim
+  "pasti aman" atau "termurah" tanpa bukti.
+- **Harga dan promo cepat berubah.** Artikel harga/promo wajib mengisi
+  `lastCheckedDate` dan dicek langsung ke website sumbernya, bukan dari
+  tangkapan layar atau media sosial.
+- **Topup tidak butuh kata sandi.** Artikel panduan harus menegaskan hanya ID
+  pemain (dan server/zone) yang dibutuhkan.
+- **Tautan afiliasi ditandai** dengan `affiliate: true` supaya disclosure
+  tampil otomatis.
+- Tautkan ke [direktori](https://tokotopupgame.github.io/database-muse/)
+  untuk perbandingan website, jangan menyalin daftar website ke artikel —
+  data direktori yang jadi sumber kebenarannya.
 
 ## Deploy ke Cloudflare Pages
 
-1. Push repo ini ke GitHub.
-2. Di Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** →
-   hubungkan repo ini.
-3. Isi pengaturan build:
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Node.js version:** 22.23.4 (sudah diatur lewat `.node-version`)
-4. Setelah deploy pertama berhasil, buka **Custom domains** dan tambahkan
-   `blog.prankchatml.my.id`. Kalau DNS domain ada di Cloudflare, record-nya
-   dibuat otomatis; kalau tidak, tambahkan CNAME `blog` ke alamat
-   `*.pages.dev` proyek ini.
-5. Daftarkan domain di Google Search Console sebagai **domain property**
-   supaya blog dan website utama terpantau dalam satu tempat, lalu kirim
-   sitemap `https://blog.prankchatml.my.id/sitemap-index.xml`.
+Domain blog: **https://blog-tokotopupgame.pages.dev/** (proyek Cloudflare
+Pages `blog-tokotopupgame`, terhubung ke repo ini). Setiap push ke branch
+`main` men-deploy ulang secara otomatis.
 
-Setiap push ke branch `main` akan men-deploy ulang secara otomatis.
+Pengaturan build di Cloudflare Pages:
+
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+- **Node.js version:** 22.23.4 (sudah diatur lewat `.node-version`)
+
+Kalau nanti pindah ke domain custom, tambahkan domainnya di **Custom
+domains** proyek Pages ini, lalu ganti URL di tiga tempat: `site` di
+`astro.config.mjs`, `SITE_URL` di `src/consts.ts`, dan sitemap di
+`public/robots.txt`.
 
 ## Mengubah konfigurasi
 
-- Judul, deskripsi, dan tautan website utama: `src/consts.ts`
+- Judul, deskripsi, domain, tautan direktori, daftar game, dan kategori:
+  `src/consts.ts`
 - Domain situs (canonical/sitemap/RSS): `site` di `astro.config.mjs`
-  — ubah juga `SITE_URL` di `src/consts.ts` dan sitemap di
-  `public/robots.txt` kalau domain berganti.
 - Skema frontmatter artikel: `src/content.config.ts`
 - Tampilan: `src/styles/global.css`, `src/layouts/BaseLayout.astro`,
   dan komponen di `src/components/`
@@ -93,22 +130,24 @@ Setiap push ke branch `main` akan men-deploy ulang secara otomatis.
 ## Struktur proyek
 
 ```text
-public/                 file statis (favicon, robots.txt, _headers)
+public/                 file statis (favicon, og-image, robots.txt, _headers)
 src/
-  components/           PostCard, TagList, CtaGenerator
+  components/           PostCard, TagList, CtaDirektori
   content/blog/         artikel Markdown/MDX
   layouts/              BaseLayout (header, footer, meta SEO)
-  lib/posts.ts          helper artikel, tag, waktu baca
+  lib/posts.ts          helper artikel, game, kategori, tag, waktu baca
   pages/
     index.astro         beranda
     [...slug].astro     halaman artikel (/judul-artikel/)
     artikel/[...page].astro  arsip artikel dengan paginasi
+    game/               daftar game dan artikel per game
+    kategori/           daftar kategori dan artikel per kategori
     tag/                daftar tag dan artikel per tag
     tentang.astro       halaman tentang
     404.astro
     rss.xml.js          feed RSS
   styles/global.css
-  consts.ts             konfigurasi situs
+  consts.ts             konfigurasi situs, daftar game & kategori
   content.config.ts     skema content collection
 astro.config.mjs
 ```

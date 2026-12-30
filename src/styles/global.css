@@ -1,22 +1,26 @@
 /*
-  Bahasa visual blog ini meneruskan website utama (prankchatml.my.id):
-  hitam pekat, teks terang, garis tipis, Geist + Geist Mono.
-  Motif khasnya diambil dari dunia chat in-game Mobile Legends:
-  awalan [Semua] berwarna biru untuk chat sendiri dan merah untuk musuh.
+  Bahasa visual Blog Toko Topup Game: tinta indigo gelap, aksen koin
+  amber, motif struk pesanan topup (isi ID -> pilih nominal -> bayar ->
+  item masuk) dan chip status website dari direktori. Teks artikel
+  memakai Geist (sans); Geist Mono hanya untuk label dan chip.
 */
 
 :root {
-  --bg: #000;
-  --panel: #111;
-  --text: #ededed;
-  --muted: #9a9a9a;
-  --faint: #8a8a8a; /* teks kecil: kontras 6.08:1 di atas hitam (WCAG AA) */
-  --border: #2a2a2a;
-  --self: #5b9cf0; /* biru chat sendiri */
-  --enemy: #ff5a5f; /* merah chat musuh */
+  --bg: #0e1220;
+  --panel: #161c30;
+  --text: #f2f0e9;
+  --muted: #b6bccf;
+  --faint: #9aa3ba;
+  --border: #2a3352;
+  --coin: #ffb224;
+  --link: #8fc1ff;
+  --resmi: #3ddc97;
+  --partner: #8fc1ff;
+  --verified: #ffb224;
+  --terdaftar: #9aa3ba;
   --font-sans: 'Geist Variable', system-ui, -apple-system, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', monospace;
-  --width: 720px;
+  --width: 880px;
 }
 
 * {
@@ -32,7 +36,7 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   display: flex;
@@ -41,7 +45,7 @@ body {
 }
 
 ::selection {
-  background: var(--self);
+  background: var(--coin);
   color: #000;
 }
 
@@ -50,7 +54,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--self);
+  outline: 2px solid var(--coin);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -100,20 +104,32 @@ main {
 }
 
 .logo {
-  font-family: var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-weight: 700;
   font-size: 17px;
   letter-spacing: -0.02em;
   text-decoration: none;
-  text-transform: uppercase;
 }
 
-.logo .logo-tag {
-  color: var(--self);
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--coin);
+  color: #1a1405;
   font-family: var(--font-mono);
-  font-weight: 500;
-  text-transform: none;
-  letter-spacing: 0;
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.18);
+}
+
+.logo .logo-blog {
+  color: var(--coin);
 }
 
 .site-nav {
@@ -136,13 +152,14 @@ main {
 }
 
 .site-nav a.nav-cta {
-  color: #000;
-  background: var(--text);
-  font-weight: 600;
+  color: #1a1405;
+  background: var(--coin);
+  font-weight: 650;
 }
 
 .site-nav a.nav-cta:hover {
-  background: #fff;
+  background: #ffc44d;
+  color: #1a1405;
 }
 
 /* ---------- hero ---------- */
@@ -153,17 +170,16 @@ main {
 
 .hero h1 {
   font-family: var(--font-sans);
-  font-size: clamp(44px, 9vw, 72px);
+  font-size: clamp(42px, 8vw, 68px);
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.04em;
-  text-transform: uppercase;
 }
 
 .hero .lede {
   color: var(--muted);
-  font-size: 15px;
-  max-width: 56ch;
+  font-size: 17px;
+  max-width: 58ch;
   margin-top: 20px;
 }
 
@@ -180,23 +196,20 @@ main {
   align-items: center;
   height: 44px;
   padding: 0 20px;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 14px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .button-primary {
-  background: var(--text);
-  color: #000;
-  font-weight: 600;
-  border: 1px solid var(--text);
+  background: var(--coin);
+  color: #1a1405;
+  border: 1px solid var(--coin);
 }
 
 .button-primary:hover {
-  background: #fff;
+  background: #ffc44d;
 }
 
 .button-secondary {
@@ -210,68 +223,145 @@ main {
   border-color: var(--muted);
 }
 
-/* Panel chat in-game: elemen khas blog ini */
-.chat-log {
+/* Panel struk pesanan: elemen khas blog ini */
+.order-panel {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 20px;
   margin-top: 40px;
-  font-size: 14px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  overflow-x: auto;
+  gap: 16px;
 }
 
-.chat-line {
-  white-space: nowrap;
+.order-steps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-family: var(--font-mono);
+  font-size: 14px;
 }
 
-.chat-self {
-  color: var(--self);
-  font-weight: 500;
+.order-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.chat-enemy {
-  color: var(--enemy);
-  font-weight: 500;
+.step-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--coin);
+  color: var(--coin);
+  font-size: 12px;
+  font-weight: 700;
 }
 
-.chat-text {
-  color: #fff;
+.status-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-@keyframes chat-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 3px 12px;
 }
 
-.chat-log .chat-line {
-  animation: chat-in 0.35s ease both;
+.chip-resmi { color: var(--resmi); }
+.chip-partner { color: var(--partner); }
+.chip-verified { color: var(--verified); }
+.chip-terdaftar { color: var(--terdaftar); }
+
+/* ---------- grid game & kategori ---------- */
+
+.game-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
 }
 
-.chat-log .chat-line:nth-child(2) {
-  animation-delay: 0.45s;
+.game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  text-decoration: none;
 }
 
-.chat-log .chat-line:nth-child(3) {
-  animation-delay: 0.9s;
+.game-card:hover {
+  border-color: var(--coin);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .chat-log .chat-line {
-    animation: none;
-  }
+.game-short {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--coin);
+}
+
+.game-name {
+  font-weight: 650;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.game-meta {
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.category-list {
+  list-style: none;
+  margin-top: 8px;
+}
+
+.category-list a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  text-decoration: none;
+}
+
+.category-list li:last-child a {
+  border-bottom: 1px solid var(--border);
+}
+
+.category-name {
+  font-weight: 650;
+  font-size: 18px;
+  min-width: 180px;
+}
+
+.category-list a:hover .category-name {
+  color: var(--coin);
+}
+
+.category-desc {
+  color: var(--muted);
+  font-size: 14px;
+  flex: 1;
+  min-width: 220px;
 }
 
 /* ---------- daftar artikel ---------- */
@@ -304,12 +394,35 @@ main {
 
 .post-meta {
   display: flex;
-  gap: 12px;
+  gap: 8px 12px;
   flex-wrap: wrap;
-  align-items: baseline;
-  font-size: 12px;
+  align-items: center;
+  font-size: 13px;
   color: var(--faint);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.meta-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--coin);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  text-decoration: none;
+}
+
+.meta-chip:hover {
+  border-color: var(--coin);
+}
+
+.meta-chip-game {
+  color: var(--partner);
+}
+
+.meta-chip-game:hover {
+  border-color: var(--partner);
 }
 
 .post-title {
@@ -325,7 +438,7 @@ main {
 }
 
 .post-title a:hover {
-  color: var(--self);
+  color: var(--coin);
 }
 
 .post-description {
@@ -399,6 +512,7 @@ main {
 
 .article {
   padding: 56px 0 0;
+  max-width: 760px;
 }
 
 .article h1 {
@@ -464,7 +578,7 @@ main {
   margin-top: 40px;
   font-size: 15.5px;
   line-height: 1.75;
-  color: #d6d6d6;
+  color: #dfe3ee;
 }
 
 .prose > * + * {
@@ -492,7 +606,7 @@ main {
 }
 
 .prose a {
-  color: var(--self);
+  color: var(--link);
   text-underline-offset: 3px;
 }
 
@@ -510,7 +624,7 @@ main {
 }
 
 .prose blockquote {
-  border-left: 3px solid var(--self);
+  border-left: 3px solid var(--coin);
   padding-left: 18px;
   color: var(--muted);
 }
@@ -572,7 +686,7 @@ main {
   color: var(--text);
 }
 
-/* Kotak ajakan ke generator, bergaya chat in-game */
+/* Kotak ajakan ke direktori */
 .cta-box {
   background: var(--panel);
   border: 1px solid var(--border);
@@ -581,10 +695,24 @@ main {
   margin: 48px 0 0;
 }
 
-.cta-box .chat-line {
-  font-size: 14px;
-  margin-bottom: 16px;
-  white-space: normal;
+.cta-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--coin);
+  margin-bottom: 10px;
+}
+
+.cta-box .status-chips {
+  margin-bottom: 20px;
+}
+
+.cta-box .cta-note {
+  font-size: 12.5px;
+  color: var(--faint);
+  margin: 14px 0 0;
 }
 
 .cta-box p {
@@ -643,6 +771,48 @@ main {
   .hero {
     padding-top: 44px;
   }
+}
+
+/* ---------- catatan & FAQ artikel ---------- */
+
+.checked-note {
+  border-left: 3px solid var(--coin);
+  background: var(--panel);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin-top: 36px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.faq {
+  margin-top: 48px;
+}
+
+.faq h2 {
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.faq details {
+  border-top: 1px solid var(--border);
+  padding: 14px 0;
+}
+
+.faq details:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.faq details p {
+  color: var(--muted);
+  margin-top: 10px;
+  max-width: 65ch;
 }
 
 /* ---------- footer ---------- */

@@ -1,11 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
-import CtaGenerator from '../components/CtaGenerator.astro';
-import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL, MAIN_SITE_URL } from '../consts';
-import { getPublishedPosts, getAllTags } from '../lib/posts';
+import CtaDirektori from '../components/CtaDirektori.astro';
+import {
+  SITE_TITLE,
+  SITE_DESCRIPTION,
+  SITE_URL,
+  DIRECTORY_URL,
+  GAMES,
+  CATEGORIES,
+} from '../consts';
+import {
+  getPublishedPosts,
+  getAllTags,
+  getPostsByGame,
+  getPostsByCategory,
+} from '../lib/posts';
 
 const posts = await getPublishedPosts();
+const featured = posts.filter((post) => post.data.featured);
 const latest = posts.slice(0, 10);
 const tags = getAllTags(posts);
 
@@ -16,6 +29,7 @@ const jsonLd = {
   description: SITE_DESCRIPTION,
   url: SITE_URL,
   inLanguage: 'id-ID',
+  publisher: { '@type': 'Organization', name: 'Toko Topup Game', url: SITE_URL },
 };
 ---
 
@@ -27,32 +41,89 @@ const jsonLd = {
   />
   <div class="container">
     <section class="hero">
-      <h1>MLBB Chat<br />Blog</h1>
+      <h1>Topup game,<br />tanpa drama.</h1>
       <p class="lede">
-        Artikel, tutorial, dan tips seputar chat prank Mobile Legends — cara
-        membuat chat palsu seolah-olah musuh yang berbicara, mengatasi batas
-        60 karakter, dan hal-hal yang perlu kamu tahu sebelum mencobanya.
+        Panduan topup yang aman dan hemat untuk 10 game populer: cara topup
+        per game, perbedaan website resmi, partner, dan verified, tips promo,
+        dan cara menghindari penipuan — didukung direktori 135 website topup
+        game yang datanya dicek satu per satu.
       </p>
       <div class="hero-actions">
-        <a class="button-primary" href={MAIN_SITE_URL}>Buka generator chat</a>
-        <a class="button-secondary" href="#artikel-terbaru">Baca artikel</a>
+        <a class="button-primary" href={DIRECTORY_URL}>Cari website topup</a>
+        <a class="button-secondary" href="#artikel-terbaru">Baca panduan</a>
       </div>
 
-      <div class="chat-log" aria-hidden="true">
-        <div class="chat-line">
-          <span class="chat-self">[Semua]Kamu (Hirara):</span>
-          <span class="chat-text">p</span>
-        </div>
-        <div class="chat-line">
-          <span class="chat-enemy">[Semua]nickmusuh (Hirara):</span>
-          <span class="chat-text">hoammm</span>
-        </div>
-        <div class="chat-line">
-          <span class="chat-self">[Blog]MLBB Chat:</span>
-          <span class="chat-text">cara bikinnya ada di artikel di bawah</span>
-        </div>
+      <div class="order-panel" aria-label="Alur topup game yang aman">
+        <ol class="order-steps">
+          <li><span class="step-no">1</span> Isi ID pemain</li>
+          <li><span class="step-no">2</span> Pilih nominal</li>
+          <li><span class="step-no">3</span> Bayar</li>
+          <li><span class="step-no">4</span> Item masuk</li>
+        </ol>
+        <ul class="status-chips" aria-label="Status website di direktori">
+          <li class="chip chip-resmi">Resmi Publisher</li>
+          <li class="chip chip-partner">Partner Resmi</li>
+          <li class="chip chip-verified">Verified</li>
+          <li class="chip chip-terdaftar">Terdaftar</li>
+        </ul>
       </div>
     </section>
+
+    <section class="section" aria-labelledby="jelajahi-game">
+      <h2 class="section-title" id="jelajahi-game">Panduan per game</h2>
+      <ul class="game-grid">
+        {
+          GAMES.map((game) => {
+            const count = getPostsByGame(posts, game.slug).length;
+            return (
+              <li>
+                <a class="game-card" href={`/game/${game.slug}/`}>
+                  <span class="game-short">{game.short}</span>
+                  <span class="game-name">{game.name}</span>
+                  <span class="game-meta">
+                    {game.currency}
+                    {count > 0 ? ` · ${count} artikel` : ''}
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="jelajahi-kategori">
+      <h2 class="section-title" id="jelajahi-kategori">Jelajahi kategori</h2>
+      <ul class="category-list">
+        {
+          CATEGORIES.map((category) => {
+            const count = getPostsByCategory(posts, category.slug).length;
+            return (
+              <li>
+                <a href={`/kategori/${category.slug}/`}>
+                  <span class="category-name">{category.name}</span>
+                  <span class="category-desc">{category.description}</span>
+                  {count > 0 && <span class="tag-count">{count} artikel</span>}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    {
+      featured.length > 0 && (
+        <section class="section">
+          <h2 class="section-title">Mulai dari sini</h2>
+          <ul class="post-list">
+            {featured.map((post) => (
+              <PostCard post={post} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     <section class="section" id="artikel-terbaru">
       <h2 class="section-title">Artikel terbaru</h2>
@@ -99,6 +170,6 @@ const jsonLd = {
       )
     }
 
-    <CtaGenerator />
+    <CtaDirektori />
   </div>
 </BaseLayout>

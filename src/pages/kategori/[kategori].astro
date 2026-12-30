@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import CtaDirektori from '../../components/CtaDirektori.astro';
+import { CATEGORIES } from '../../consts';
+import {
+  getPublishedPosts,
+  getPostsByCategory,
+  type Post,
+} from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return CATEGORIES.map((category) => ({
+    params: { kategori: category.slug },
+    props: { category, posts: getPostsByCategory(posts, category.slug) },
+  }));
+}
+
+interface Props {
+  category: (typeof CATEGORIES)[number];
+  posts: Post[];
+}
+
+const { category, posts } = Astro.props;
+---
+
+<BaseLayout
+  title={category.name}
+  description={`${category.description} Artikel kategori ${category.name} di Blog Toko Topup Game.`}
+>
+  <div class="container">
+    <section class="hero">
+      <h1>{category.name}</h1>
+      <p class="lede">
+        {category.description} <a href="/kategori/">Lihat semua kategori</a>
+      </p>
+    </section>
+
+    <section class="section">
+      {
+        posts.length > 0 ? (
+          <ul class="post-list">
+            {posts.map((post) => (
+              <PostCard post={post} />
+            ))}
+          </ul>
+        ) : (
+          <div class="empty-state">
+            Artikel kategori ini sedang disiapkan.
+          </div>
+        )
+      }
+    </section>
+
+    <CtaDirektori />
+  </div>
+</BaseLayout>

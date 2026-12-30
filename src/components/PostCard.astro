@@ -1,16 +1,38 @@
 ---
 import TagList from './TagList.astro';
-import { formatDate, readingTime, type Post } from '../lib/posts';
+import {
+  formatDate,
+  readingTime,
+  getGame,
+  getCategory,
+  type Post,
+} from '../lib/posts';
 
 interface Props {
   post: Post;
 }
 
 const { post } = Astro.props;
+const game = getGame(post.data.game);
+const category = getCategory(post.data.category);
 ---
 
 <li class="post-row">
   <div class="post-meta">
+    {
+      category && (
+        <a class="meta-chip" href={`/kategori/${category.slug}/`}>
+          {category.name}
+        </a>
+      )
+    }
+    {
+      game && (
+        <a class="meta-chip meta-chip-game" href={`/game/${game.slug}/`}>
+          {game.short}
+        </a>
+      )
+    }
     <time datetime={post.data.pubDate.toISOString()}>
       {formatDate(post.data.pubDate)}
     </time>

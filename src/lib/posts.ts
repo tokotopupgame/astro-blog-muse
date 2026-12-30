@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { GAMES, CATEGORIES } from '../consts';
 
 export type Post = CollectionEntry<'blog'>;
 
@@ -47,17 +48,47 @@ export function getPostsByTag(posts: Post[], tagSlug: string): Post[] {
   );
 }
 
-/** Artikel lain yang berbagi tag, untuk bagian "Artikel terkait". */
+/** Info game dari slug frontmatter; undefined untuk 'umum'. */
+export function getGame(slug: string) {
+  return GAMES.find((game) => game.slug === slug);
+}
+
+/** Info kategori dari slug frontmatter. */
+export function getCategory(slug: string) {
+  return CATEGORIES.find((category) => category.slug === slug);
+}
+
+export function getPostsByGame(posts: Post[], gameSlug: string): Post[] {
+  return posts.filter((post) => post.data.game === gameSlug);
+}
+
+export function getPostsByCategory(
+  posts: Post[],
+  categorySlug: string,
+): Post[] {
+  return posts.filter((post) => post.data.category === categorySlug);
+}
+
+/**
+ * Artikel terkait: game yang sama paling berbobot, lalu kategori,
+ * lalu tag yang sama.
+ */
 export function getRelatedPosts(post: Post, posts: Post[], limit = 3): Post[] {
-  const own = new Set(post.data.tags.map(slugifyTag));
+  const ownTags = new Set(post.data.tags.map(slugifyTag));
   return posts
     .filter((other) => other.id !== post.id)
-    .map((other) => ({
-      other,
-      shared: other.data.tags.filter((tag) => own.has(slugifyTag(tag))).length,
-    }))
-    .filter(({ shared }) => shared > 0)
-    .sort((a, b) => b.shared - a.shared)
+    .map((other) => {
+      let score = 0;
+      if (post.data.game !== 'umum' && other.data.game === post.data.game)
+        score += 3;
+      if (other.data.category === post.data.category) score += 2;
+      score += other.data.tags.filter((tag) =>
+        ownTags.has(slugifyTag(tag)),
+      ).length;
+      return { other, score };
+    })
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score)
     .slice(0, limit)
     .map(({ other }) => other);
 }

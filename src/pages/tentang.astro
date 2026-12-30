@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CtaGenerator from '../components/CtaGenerator.astro';
-import { MAIN_SITE_URL } from '../consts';
+import CtaDirektori from '../components/CtaDirektori.astro';
+import { DIRECTORY_URL } from '../consts';
 ---
 
 <BaseLayout
   title="Tentang"
-  description="Tentang MLBB Chat Blog — blog pendukung MLBB Chat Prank Generator."
+  description="Tentang Blog Toko Topup Game — blog pendukung Direktori Website Topup Game, dengan panduan topup yang aman dan hemat untuk 10 game populer."
 >
   <div class="container">
     <article class="article">
@@ -14,23 +14,63 @@ import { MAIN_SITE_URL } from '../consts';
       <div class="prose">
         <p>
           Blog ini adalah blog pendukung
-          <a href={MAIN_SITE_URL}>MLBB Chat Prank Generator</a>, alat untuk
-          membuat chat palsu seolah-olah musuh yang berbicara di Mobile
-          Legends. Di sini kami menulis tutorial, tips, dan penjelasan seputar
-          cara pakainya — termasuk hal-hal yang sering bikin bingung, seperti
-          peringatan batas 60 karakter dan perbedaan kata "Semua" dan "All".
+          <a href={DIRECTORY_URL}>Direktori Website Topup Game</a>, daftar 135
+          website topup game yang bisa difilter per game, status, dan metode
+          pembayaran. Di direktori kamu membandingkan website-nya; di blog ini
+          kami menulis panduan cara topup tiap game, perbedaan status website,
+          tips promo dan pembayaran, serta cara menghindari penipuan.
         </p>
+
+        <h2>Cara kami memberi status website</h2>
         <p>
-          Semua yang ada di sini dibuat untuk bersenang-senang. Gunakan dengan
-          bijak, jangan dipakai untuk merugikan atau mengganggu pemain lain,
-          dan ingat bahwa orang lain bisa saja menyadari chat tersebut palsu.
+          Setiap website di direktori punya status per game, karena satu
+          website bisa resmi untuk satu game tapi biasa saja untuk game lain:
         </p>
+        <ul>
+          <li>
+            <strong>Resmi Publisher</strong> — website topup milik publisher
+            game itu sendiri.
+          </li>
+          <li>
+            <strong>Partner Resmi</strong> — mitra topup resmi yang diakui
+            publisher untuk game tersebut.
+          </li>
+          <li>
+            <strong>Verified</strong> — data website (domain, game yang
+            dijual, metode pembayaran) sudah kami cek terhadap situsnya
+            sendiri. Verified <em>bukan</em> jaminan keamanan transaksi.
+          </li>
+          <li>
+            <strong>Terdaftar</strong> — website tercatat di direktori, tapi
+            datanya belum selesai diverifikasi.
+          </li>
+        </ul>
+
+        <h2>Harga, promo, dan tautan afiliasi</h2>
         <p>
-          Blog ini tidak berafiliasi dengan Moonton. Mobile Legends: Bang Bang
-          adalah merek dagang milik pemiliknya masing-masing.
+          Harga topup dan promo berubah cepat. Artikel yang membahas harga
+          atau promo mencantumkan tanggal terakhir dicek, dan kamu tetap harus
+          mengecek ulang harga final di website topup sebelum membayar.
+          Sebagian artikel mungkin memuat tautan afiliasi; kalau ada, kami
+          menandainya di artikel tersebut, dan komisi yang kami terima tidak
+          menambah biaya untukmu.
+        </p>
+
+        <h2>Keamanan akun</h2>
+        <p>
+          Topup yang benar hanya butuh ID pemain (dan server/zone bila ada),
+          tidak pernah butuh kata sandi akun. Website atau penjual yang
+          meminta kata sandi, kode OTP, atau login ke akunmu patut dicurigai —
+          jangan dilanjutkan.
+        </p>
+
+        <p>
+          Blog dan direktori ini tidak berafiliasi dengan publisher game mana
+          pun. Nama game, logo, dan mata uang in-game adalah merek dagang
+          pemiliknya masing-masing.
         </p>
       </div>
-      <CtaGenerator />
+      <CtaDirektori />
     </article>
   </div>
 </BaseLayout>

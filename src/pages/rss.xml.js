@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-import { getPublishedPosts } from '../lib/posts';
+import { getPublishedPosts, getGame, getCategory } from '../lib/posts';
 
 export async function GET(context) {
   const posts = await getPublishedPosts();
@@ -13,7 +13,11 @@ export async function GET(context) {
       description: post.data.description,
       pubDate: post.data.pubDate,
       link: `/${post.id}/`,
-      categories: post.data.tags,
+      categories: [
+        getCategory(post.data.category)?.name,
+        getGame(post.data.game)?.name,
+        ...post.data.tags,
+      ].filter(Boolean),
     })),
     customData: '<language>id-ID</language>',
   });

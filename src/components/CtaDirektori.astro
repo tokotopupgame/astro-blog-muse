@@ -1,0 +1,32 @@
+---
+import { DIRECTORY_URL } from '../consts';
+
+interface Props {
+  /** Nama game artikel ini, kalau ada — CTA-nya jadi lebih spesifik. */
+  gameName?: string;
+}
+
+const { gameName } = Astro.props;
+---
+
+<aside class="cta-box">
+  <p class="cta-eyebrow">Direktori Website Topup Game</p>
+  <p>
+    {
+      gameName
+        ? `Mau topup ${gameName}? Bandingkan dulu website-nya di direktori kami — 135 website topup game terdaftar, bisa difilter per game, status resmi/partner/verified, dan metode pembayaran.`
+        : 'Bandingkan dulu website-nya sebelum topup. Direktori kami memuat 135 website topup game yang bisa difilter per game, status resmi/partner/verified, dan metode pembayaran.'
+    }
+  </p>
+  <ul class="status-chips" aria-label="Status website di direktori">
+    <li class="chip chip-resmi">Resmi Publisher</li>
+    <li class="chip chip-partner">Partner Resmi</li>
+    <li class="chip chip-verified">Verified</li>
+    <li class="chip chip-terdaftar">Terdaftar</li>
+  </ul>
+  <a class="button-primary" href={DIRECTORY_URL}>Cari website topup</a>
+  <p class="cta-note">
+    Status Verified berarti data website sudah dicek terhadap situsnya sendiri,
+    bukan jaminan keamanan transaksi.
+  </p>
+</aside>

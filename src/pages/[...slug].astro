@@ -4,11 +4,13 @@ import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import TagList from '../components/TagList.astro';
-import CtaGenerator from '../components/CtaGenerator.astro';
+import CtaDirektori from '../components/CtaDirektori.astro';
 import { SITE_URL } from '../consts';
 import {
   getPublishedPosts,
   getRelatedPosts,
+  getGame,
+  getCategory,
   formatDate,
   readingTime,
   type Post,
@@ -42,6 +44,9 @@ const coverUrl = post.data.cover
   ? new URL(post.data.cover.src, Astro.site).href
   : undefined;
 
+const game = getGame(post.data.game);
+const category = getCategory(post.data.category);
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -54,9 +59,22 @@ const jsonLd = {
   ...(coverUrl && { image: coverUrl }),
   inLanguage: 'id-ID',
   mainEntityOfPage: `${SITE_URL}/${post.id}/`,
-  author: { '@type': 'Organization', name: 'MLBB Chat Prank Generator' },
-  publisher: { '@type': 'Organization', name: 'MLBB Chat Prank Generator' },
+  author: { '@type': 'Organization', name: post.data.author },
+  publisher: { '@type': 'Organization', name: 'Toko Topup Game' },
+  ...(category && { articleSection: category.name }),
 };
+const faqJsonLd =
+  post.data.faq.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: post.data.faq.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      }
+    : undefined;
 ---
 
 <BaseLayout
@@ -73,9 +91,32 @@ const jsonLd = {
     type="application/ld+json"
     set:html={JSON.stringify(jsonLd)}
   />
+  {
+    faqJsonLd && (
+      <script
+        slot="head"
+        type="application/ld+json"
+        set:html={JSON.stringify(faqJsonLd)}
+      />
+    )
+  }
   <div class="container">
     <article class="article">
       <div class="post-meta">
+        {
+          category && (
+            <a class="meta-chip" href={`/kategori/${category.slug}/`}>
+              {category.name}
+            </a>
+          )
+        }
+        {
+          game && (
+            <a class="meta-chip meta-chip-game" href={`/game/${game.slug}/`}>
+              {game.short}
+            </a>
+          )
+        }
         <time datetime={post.data.pubDate.toISOString()}>
           {formatDate(post.data.pubDate)}
         </time>
@@ -132,7 +173,43 @@ const jsonLd = {
         <Content />
       </div>
 
-      <CtaGenerator />
+      {
+        post.data.lastCheckedDate && (
+          <p class="checked-note">
+            Harga dan promo di artikel ini terakhir dicek pada{' '}
+            <time datetime={post.data.lastCheckedDate.toISOString()}>
+              {formatDate(post.data.lastCheckedDate)}
+            </time>
+            . Harga bisa berubah — cek ulang di website topup sebelum
+            membayar.
+          </p>
+        )
+      }
+
+      {
+        post.data.affiliate && (
+          <p class="checked-note">
+            Artikel ini memuat tautan afiliasi. Kalau kamu topup lewat tautan
+            tersebut, kami bisa menerima komisi tanpa biaya tambahan untukmu.
+          </p>
+        )
+      }
+
+      {
+        post.data.faq.length > 0 && (
+          <section class="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Pertanyaan yang sering ditanyakan</h2>
+            {post.data.faq.map((item) => (
+              <details>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </section>
+        )
+      }
+
+      <CtaDirektori gameName={game?.name} />
 
       {
         (older || newer) && (

@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { GAMES, DIRECTORY_URL } from '../../consts';
+import { getPublishedPosts, getPostsByGame } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout
+  title="Panduan Topup per Game"
+  description="Panduan topup untuk Mobile Legends, Free Fire, Genshin Impact, Valorant, PUBG Mobile, Honkai: Star Rail, Roblox, Steam Wallet, Honor of Kings, dan Call of Duty Mobile."
+>
+  <div class="container">
+    <section class="hero">
+      <h1>Panduan per game</h1>
+      <p class="lede">
+        Pilih game-nya untuk melihat panduan topup, promo, dan tips keamanan
+        yang relevan. Untuk membandingkan website topupnya, buka
+        <a href={DIRECTORY_URL}>direktori website topup game</a> dan filter
+        berdasarkan game yang sama.
+      </p>
+    </section>
+
+    <section class="section">
+      <ul class="game-grid">
+        {
+          GAMES.map((game) => {
+            const count = getPostsByGame(posts, game.slug).length;
+            return (
+              <li>
+                <a class="game-card" href={`/game/${game.slug}/`}>
+                  <span class="game-short">{game.short}</span>
+                  <span class="game-name">{game.name}</span>
+                  <span class="game-meta">
+                    Topup {game.currency}
+                    {count > 0 ? ` · ${count} artikel` : ' · segera hadir'}
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

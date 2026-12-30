@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CATEGORIES } from '../../consts';
+import { getPublishedPosts, getPostsByCategory } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout
+  title="Kategori Artikel"
+  description="Kategori artikel Blog Toko Topup Game: panduan topup, keamanan, perbandingan website, promo & event, dan pembayaran."
+>
+  <div class="container">
+    <section class="hero">
+      <h1>Kategori</h1>
+      <p class="lede">Semua artikel blog ini, dikelompokkan menurut jenisnya.</p>
+    </section>
+
+    <section class="section">
+      <ul class="category-list">
+        {
+          CATEGORIES.map((category) => {
+            const count = getPostsByCategory(posts, category.slug).length;
+            return (
+              <li>
+                <a href={`/kategori/${category.slug}/`}>
+                  <span class="category-name">{category.name}</span>
+                  <span class="category-desc">{category.description}</span>
+                  <span class="tag-count">
+                    {count > 0 ? `${count} artikel` : 'segera hadir'}
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

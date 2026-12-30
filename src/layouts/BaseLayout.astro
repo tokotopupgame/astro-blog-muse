@@ -10,7 +10,7 @@ import geistMonoLatinExtUrl from '@fontsource-variable/geist-mono/files/geist-mo
 import {
   SITE_TITLE,
   SITE_DESCRIPTION,
-  MAIN_SITE_URL,
+  DIRECTORY_URL,
   DEFAULT_OG_IMAGE,
 } from '../consts';
 
@@ -87,7 +87,7 @@ const fontFaceCss = `
     />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#0e1220" />
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE_TITLE} />
@@ -128,17 +128,24 @@ const fontFaceCss = `
     <header class="site-header">
       <div class="container">
         <a class="logo" href="/">
-          <span class="logo-tag">[Blog]</span> MLBB Chat
+          <span class="logo-mark" aria-hidden="true">T</span>
+          <span>Toko Topup Game <span class="logo-blog">Blog</span></span>
         </a>
         <nav class="site-nav" aria-label="Navigasi utama">
           <a href="/" aria-current={pathname === '/' ? 'page' : undefined}>
             Artikel
           </a>
           <a
-            href="/tag/"
-            aria-current={pathname.startsWith('/tag') ? 'page' : undefined}
+            href="/game/"
+            aria-current={pathname.startsWith('/game') ? 'page' : undefined}
           >
-            Tag
+            Game
+          </a>
+          <a
+            href="/kategori/"
+            aria-current={pathname.startsWith('/kategori') ? 'page' : undefined}
+          >
+            Kategori
           </a>
           <a
             href="/tentang/"
@@ -146,8 +153,7 @@ const fontFaceCss = `
           >
             Tentang
           </a>
-          <a href="/rss.xml">RSS</a>
-          <a class="nav-cta" href={MAIN_SITE_URL}>Generator</a>
+          <a class="nav-cta" href={DIRECTORY_URL}>Direktori Topup</a>
         </nav>
       </div>
     </header>
@@ -159,20 +165,23 @@ const fontFaceCss = `
     <footer class="site-footer">
       <div class="container">
         <nav aria-label="Navigasi footer">
-          <a href={MAIN_SITE_URL}>Generator Chat</a>
+          <a href={DIRECTORY_URL}>Direktori Website Topup</a>
           <a href="/">Artikel</a>
+          <a href="/game/">Game</a>
+          <a href="/kategori/">Kategori</a>
           <a href="/tag/">Tag</a>
           <a href="/tentang/">Tentang</a>
           <a href="/rss.xml">RSS</a>
           <a href="/sitemap-index.xml">Sitemap</a>
-          <a href={`${MAIN_SITE_URL}/privacy.html`}>Privasi</a>
-          <a href={`${MAIN_SITE_URL}/terms.html`}>Ketentuan</a>
-          <a href={`${MAIN_SITE_URL}/contact.html`}>Kontak</a>
         </nav>
         <p>
-          © {new Date().getFullYear()} MLBB Chat Prank Generator. Dibuat untuk
-          bersenang-senang — gunakan dengan bijak. Blog ini tidak berafiliasi
-          dengan Moonton.
+          © {new Date().getFullYear()} Toko Topup Game. Blog ini tidak
+          berafiliasi dengan publisher game mana pun; nama game dan mata uang
+          in-game adalah merek dagang pemiliknya masing-masing. Harga dan
+          promo bisa berubah sewaktu-waktu — selalu cek ulang di website
+          topup sebelum membayar. Status Verified di direktori berarti data
+          website sudah dicek terhadap situsnya sendiri, bukan jaminan
+          keamanan transaksi.
         </p>
       </div>
     </footer>

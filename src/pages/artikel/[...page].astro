@@ -24,13 +24,13 @@ const { page } = Astro.props;
 
 <BaseLayout
   title={page.currentPage > 1 ? `Artikel — Halaman ${page.currentPage}` : 'Artikel'}
-  description="Semua artikel di MLBB Chat Blog."
+  description="Semua artikel Blog Toko Topup Game: panduan topup, keamanan, perbandingan, promo, dan pembayaran."
 >
   <div class="container">
     <section class="hero">
       <h1>Artikel</h1>
       <p class="lede">
-        Semua tulisan di blog ini, dari yang terbaru.
+        Semua panduan topup di blog ini, dari yang terbaru.
         {page.lastPage > 1 && ` Halaman ${page.currentPage} dari ${page.lastPage}.`}
       </p>
     </section>

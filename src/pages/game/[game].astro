@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import CtaDirektori from '../../components/CtaDirektori.astro';
+import { GAMES } from '../../consts';
+import {
+  getPublishedPosts,
+  getPostsByGame,
+  type Post,
+} from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return GAMES.map((game) => ({
+    params: { game: game.slug },
+    props: { game, posts: getPostsByGame(posts, game.slug) },
+  }));
+}
+
+interface Props {
+  game: (typeof GAMES)[number];
+  posts: Post[];
+}
+
+const { game, posts } = Astro.props;
+---
+
+<BaseLayout
+  title={`Topup ${game.name} (${game.short})`}
+  description={`Panduan topup ${game.currency} ${game.name} yang aman dan hemat: cara topup, website resmi dan partner, promo, pembayaran, dan tips menghindari penipuan.`}
+>
+  <div class="container">
+    <section class="hero">
+      <h1>Topup {game.name}</h1>
+      <p class="lede">
+        Semua artikel soal topup {game.currency} {game.name} ({game.short}):
+        panduan langkah demi langkah, promo, dan keamanan.
+        <a href="/game/">Lihat game lain</a>
+      </p>
+    </section>
+
+    <section class="section">
+      {
+        posts.length > 0 ? (
+          <ul class="post-list">
+            {posts.map((post) => (
+              <PostCard post={post} />
+            ))}
+          </ul>
+        ) : (
+          <div class="empty-state">
+            Artikel topup {game.name} sedang disiapkan. Sementara itu, kamu
+            bisa membandingkan website topup {game.short} di direktori kami.
+          </div>
+        )
+      }
+    </section>
+
+    <CtaDirektori gameName={game.name} />
+  </div>
+</BaseLayout>
